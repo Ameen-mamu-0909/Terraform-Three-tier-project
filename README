@@ -1,0 +1,299 @@
+# 🚀 Terraform Three-Tier AWS Infrastructure
+
+A production-ready **Three-Tier AWS Infrastructure** built using **Terraform** following Infrastructure as Code (IaC) principles. This project provisions a secure, scalable, and highly available architecture using reusable Terraform modules.
+
+---
+
+# 📌 Project Overview
+
+This project automates the deployment of a highly available three-tier architecture on AWS using Terraform.
+
+The infrastructure consists of:
+
+- Amazon VPC
+- Public & Private Subnets
+- Internet Gateway
+- NAT Gateway
+- Route Tables
+- Security Groups
+- Application Load Balancer (ALB)
+- Target Group
+- Listener
+- EC2 Launch Template
+- Auto Scaling Group
+- Amazon RDS
+- EC2 Key Pair
+
+The application servers are deployed inside private subnets, while the Application Load Balancer resides in public subnets. The database is securely deployed in private database subnets.
+
+---
+
+# 🏗️ Architecture
+
+```
+                   Internet
+                       │
+                Internet Gateway
+                       │
+        ┌────────────────────────────┐
+        │  Application Load Balancer │
+        └────────────────────────────┘
+                       │
+                 Target Group
+                       │
+              Auto Scaling Group
+                       │
+              EC2 Launch Template
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+   EC2 Instance                  EC2 Instance
+ (Private Subnet)             (Private Subnet)
+        │                             │
+        └──────────────┬──────────────┘
+                       │
+                  Amazon RDS
+              (Private DB Subnets)
+```
+
+---
+
+# 📂 Project Structure
+
+```
+Terraform-Three-tier-project/
+
+├── provider.tf
+├── versions.tf
+├── variables.tf
+├── terraform.tfvars
+├── outputs.tf
+├── main.tf
+│
+├── modules/
+│   │
+│   ├── VPC/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── Security-group/
+│   │   ├── alb.tf
+│   │   ├── app.tf
+│   │   ├── db.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── Load-balancer/
+│   │   ├── alb.tf
+│   │   ├── target-group.tf
+│   │   ├── listener.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── Key-pair/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── Ec2/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── Auto-scaling/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   └── RDS/
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+│
+└── README.md
+```
+
+---
+
+# ⚙️ Terraform Modules
+
+| Module | Description |
+|----------|-------------|
+| VPC | Creates VPC, Subnets, Route Tables, NAT Gateway, Internet Gateway |
+| Security Group | Creates ALB, Application, and Database Security Groups |
+| Load Balancer | Creates ALB, Target Group, and Listener |
+| Key Pair | Creates EC2 Key Pair |
+| EC2 | Creates Launch Template |
+| Auto Scaling | Creates Auto Scaling Group |
+| RDS | Creates DB Subnet Group and Amazon RDS |
+
+---
+
+# ☁️ AWS Services Used
+
+- Amazon VPC
+- Amazon EC2
+- Amazon RDS
+- Application Load Balancer
+- Auto Scaling Group
+- Internet Gateway
+- NAT Gateway
+- Route Tables
+- Security Groups
+- Launch Template
+- EC2 Key Pair
+
+---
+
+# ✨ Features
+
+- Infrastructure as Code (IaC)
+- Modular Terraform Design
+- Multi-AZ Deployment
+- High Availability
+- Secure Network Architecture
+- Private Application Layer
+- Private Database Layer
+- Auto Scaling
+- Application Load Balancer
+- Reusable Terraform Modules
+
+---
+
+# 🔧 Prerequisites
+
+Before deploying the infrastructure, ensure you have:
+
+- AWS Account
+- AWS CLI
+- Terraform v1.x
+- Git
+- AWS IAM User with Administrator Access
+
+---
+
+# 🔑 Configure AWS Credentials
+
+```bash
+aws configure
+```
+
+Provide:
+
+```
+AWS Access Key
+AWS Secret Key
+AWS Region
+Output Format
+```
+
+---
+
+# 🚀 Deployment
+
+Initialize Terraform
+
+```bash
+terraform init
+```
+
+Validate Configuration
+
+```bash
+terraform validate
+```
+
+Format Terraform Files
+
+```bash
+terraform fmt
+```
+
+Preview Infrastructure
+
+```bash
+terraform plan
+```
+
+Deploy Infrastructure
+
+```bash
+terraform apply
+```
+
+Destroy Infrastructure
+
+```bash
+terraform destroy
+```
+
+---
+
+# 📤 Outputs
+
+After successful deployment, Terraform outputs:
+
+- VPC ID
+- Public Subnet IDs
+- Private Subnet IDs
+- ALB DNS Name
+- Target Group ARN
+- Launch Template ID
+- Auto Scaling Group ARN
+- RDS Endpoint
+
+---
+
+# 🔒 Security
+
+- Application deployed in private subnets
+- Database deployed in private subnets
+- Security Groups restrict inbound traffic
+- Auto Scaling provides high availability
+- ALB distributes traffic across multiple Availability Zones
+
+---
+
+# 📈 Future Enhancements
+
+- AWS CloudWatch
+- Amazon SNS
+- AWS Lambda
+- AWS WAF
+- Route 53
+- AWS Certificate Manager (ACM)
+- AWS Secrets Manager
+- Amazon ECR
+- Jenkins CI/CD
+- GitHub Actions
+- Prometheus
+- Grafana
+- AI-Based Self-Healing Infrastructure
+
+---
+
+# 🎯 Learning Outcomes
+
+By completing this project, you will gain practical experience with:
+
+- Terraform Modules
+- AWS Networking
+- High Availability
+- Infrastructure as Code
+- Auto Scaling
+- Load Balancing
+- Secure AWS Architecture
+- Production Deployment
+
+---
+
+# 👨‍💻 Author
+
+**Ameen Mamu**
+
+Aspiring DevOps & Cloud Engineer
+
+---
+
+# ⭐ If you found this project helpful, don't forget to star the repository!
